@@ -10,7 +10,7 @@ from src.common.hasil import tulis_hasil
 from src.dokumen import tulis_data_dictionary
 from src.dokumen_gold import tulis_dokumen_gold
 from src.laporan import angka, catat, simpan_angka, tabel_md, tulis
-from src.validasi import aturan, khusus
+from src.validasi import aturan, gold as gold_aturan, khusus
 
 
 KOLOM_SILVER = [
@@ -249,8 +249,33 @@ def jalankan(silver, gold):
                 f"### {nama}\n\n" + tabel_md(buruk.head(30))
             )
 
-    # Validasi tambahan untuk tabel Gold.
+    # Validasi tambahan untuk tabel Gold (struktur Gold dari main).
     hasil.extend(_validasi_gold(gold))
+
+    # Aturan Gold lanjutan aturan Silver Sprint 1 (kunci panel, satuan, pasangan Silver, kategori).
+    rinci_gold = []
+
+    for nama, ket, keras, fungsi in gold_aturan.ATURAN:
+        buruk = fungsi(silver, gold)
+
+        if buruk.empty:
+            status = "LOLOS"
+        elif keras:
+            status = "GAGAL"
+        else:
+            status = f"PERINGATAN ({len(buruk)} baris)"
+
+        hasil.append({
+            "aturan": nama,
+            "jenis": "keras (gold)" if keras else "peringatan (gold)",
+            "keterangan": ket,
+            "hasil": status,
+        })
+
+        if not buruk.empty:
+            rinci_gold.append(
+                f"### {nama}\n\n" + tabel_md(buruk.head(30))
+            )
 
     tabel = pd.DataFrame(hasil)
     keras_gagal = tabel[tabel["hasil"] == "GAGAL"]
@@ -264,6 +289,7 @@ def jalankan(silver, gold):
         aturan_umum=len(aturan.DAFTAR),
         aturan_khas=sum(1 for a in khusus.ATURAN if a[2]),
         aturan_khas_peringatan=sum(1 for a in khusus.ATURAN if not a[2]),
+        aturan_gold=len(gold_aturan.ATURAN),
     )
 
     # Laporan validasi tim.
@@ -276,6 +302,8 @@ def jalankan(silver, gold):
         tabel_md(gagal_umum.head(50)) if len(gagal_umum) else "Tidak ada.",
         "## Baris yang memicu aturan kasus",
         "\n\n".join(rinci_khusus) or "Tidak ada.",
+        "## Baris yang memicu aturan Gold",
+        "\n\n".join(rinci_gold) or "Tidak ada.",
         "## Ringkasan Gold",
         f"- Baris panel: {len(gold['panel_provinsi_tahun'])}",
         f"- Baris detail: {len(gold['panel_indikator_gold'])}",
