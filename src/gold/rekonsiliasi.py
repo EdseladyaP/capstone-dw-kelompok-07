@@ -242,13 +242,28 @@ def jalankan(nasional):
         .reset_index(name="jumlah_periode")
     )
 
-    # Statistik hanya dihitung dari periode yang berpasangan.
-    jumlah_pasangan = int(
+    # Hitung jumlah pasangan seri yang unik.
+    jumlah_pasang_seri = int(
+        berpasangan[
+            ["seri_utama", "seri_pembanding"]
+        ].drop_duplicates().shape[0]
+    )
+
+    # Hitung jumlah periode yang memiliki pasangan nilai.
+    jumlah_periode_berpasangan = int(
         berpasangan["selisih"].notna().sum()
     )
 
     median_selisih = float(
         berpasangan["selisih"].median()
+    )
+    # Hitung periode tanpa pasangan dan seri tanpa pembanding.
+    jumlah_tanpa_pasangan = int(
+        (hasil["status_pasangan"] == "tanpa pasangan").sum()
+    )
+
+    jumlah_tanpa_pembanding = int(
+        (hasil["status_pasangan"] == "tanpa pembanding").sum()
     )
 
     # Buat laporan Markdown.
@@ -270,8 +285,11 @@ def jalankan(nasional):
             "## Ringkasan Status dan Kategori",
             tabel_md(ringkasan),
 
-            "## Statistik Selisih",
-            f"- Jumlah periode berpasangan: {jumlah_pasangan}",
+            "## Statistik Rekonsiliasi",
+            f"- Jumlah pasangan seri unik: {jumlah_pasang_seri}",
+            f"- Jumlah periode beririsan: {jumlah_periode_berpasangan}",
+            f"- Jumlah periode tanpa pasangan: {jumlah_tanpa_pasangan}",
+            f"- Jumlah periode seri tanpa pembanding: {jumlah_tanpa_pembanding}",
             f"- Median selisih BPS - WDI: {median_selisih:.6f}",
 
             "## Tabel Rekonsiliasi",
@@ -284,7 +302,11 @@ def jalankan(nasional):
 
     # Catat metrik hasil rekonsiliasi.
     catat(
-        pasangan_rekonsiliasi=jumlah_pasangan,
+        pasangan_rekonsiliasi=jumlah_pasang_seri,
+        periode_beririsan=jumlah_periode_berpasangan,
+        seri_dibandingkan=2,
+        periode_tanpa_pasangan=jumlah_tanpa_pasangan,
+        periode_tanpa_pembanding=jumlah_tanpa_pembanding,
         selisih_median=median_selisih,
     )
 
