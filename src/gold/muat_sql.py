@@ -92,6 +92,76 @@ def _masukkan(con, nama, df, kolom):
     finally:
         cursor.close()
 
+def _validasi_sql_parquet(con):
+    """Bandingkan jumlah baris tabel SQL dengan berkas Parquet."""
+    pasangan = {
+        "silver": ROOT / "data" / "silver" / "silver.parquet",
+        "panel_provinsi_tahun": ROOT / "data" / "gold" / "panel_provinsi_tahun.parquet",
+        "panel_indikator_gold": ROOT / "data" / "gold" / "panel_indikator_gold.parquet",
+        "anomali_gold": ROOT / "data" / "gold" / "anomali_gold.parquet",
+        "audit_snapshot_gold": ROOT / "data" / "gold" / "audit_snapshot_gold.parquet",
+        "nasional_gold": ROOT / "data" / "gold" / "nasional.parquet",
+    }
+
+    hasil = []
+
+    for tabel_sql, berkas in pasangan.items():
+        jumlah_sql = con.execute(
+            f'SELECT COUNT(*) FROM "{tabel_sql}"'
+        ).fetchone()[0]
+
+        jumlah_parquet = con.execute(
+            "SELECT COUNT(*) FROM read_parquet(?)",
+            [str(berkas)],
+        ).fetchone()[0]
+
+        selisih = jumlah_sql - jumlah_parquet
+        status = "COCOK" if selisih == 0 else "TIDAK COCOK"
+
+        hasil.append({
+            "tabel": tabel_sql,
+            "sql": jumlah_sql,
+            "parquet": jumlah_parquet,
+            "selisih": selisih,
+            "status": status,
+        })
+
+        if selisih != 0:
+            raise AssertionError(
+                f"{tabel_sql}: SQL {jumlah_sql}, "
+                f"Parquet {jumlah_parquet}"
+            )
+
+    laporan = [
+        "# Perbandingan Jumlah Baris SQL dan Parquet",
+        "",
+        "Laporan ini dihasilkan otomatis oleh `python pipeline.py`.",
+        "",
+        "| Tabel | SQL (baris) | Parquet (baris) | Selisih | Status |",
+        "|---|---:|---:|---:|---|",
+    ]
+
+    for item in hasil:
+        laporan.append(
+            f"| {item['tabel']} | {item['sql']} | "
+            f"{item['parquet']} | {item['selisih']} | "
+            f"{item['status']} |"
+        )
+
+    laporan.extend([
+        "",
+        f"Jumlah tabel diperiksa: {len(hasil)}",
+        f"Tabel cocok: {sum(x['status'] == 'COCOK' for x in hasil)}",
+        "",
+        "Seluruh tabel yang diperiksa memiliki jumlah baris SQL "
+        "dan Parquet yang sama."
+    ])
+
+    tujuan = ROOT / "reports" / "perbandingan-sql-parquet.md"
+    tujuan.parent.mkdir(parents=True, exist_ok=True)
+    tujuan.write_text("\n".join(laporan) + "\n", encoding="utf-8")
+
+    print(f"Laporan SQL-Parquet dibuat: {tujuan.relative_to(ROOT)}")
 
 def jalankan(silver, data_gold, hasil_nasional):
     """Bangun ulang database dan validasi seluruh tabel."""
@@ -167,6 +237,7 @@ def jalankan(silver, data_gold, hasil_nasional):
                     f"{nama}: SQL {jumlah[nama]}, "
                     f"DataFrame {ekspektasi}"
                 )
+        _validasi_sql_parquet(con)
 
     catat(
         baris_sql=jumlah["silver"],
