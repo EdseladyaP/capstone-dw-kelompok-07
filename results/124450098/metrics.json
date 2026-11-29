@@ -1,8 +1,10 @@
 {
   "metrik": {
-    "pasangan_rekonsiliasi": 9,
+    "pasangan_rekonsiliasi": 1,
     "periode_beririsan": 9,
     "seri_dibandingkan": 2,
+    "periode_tanpa_pasangan": 46,
+    "periode_tanpa_pembanding": 27,
     "baris_silver": 393,
     "wilayah_unik": 39,
     "kolom_silver": 11,
