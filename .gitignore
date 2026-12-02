@@ -1,9 +1,32 @@
-# data mentah diunduh ulang dengan unduh_data.py; tidak di-commit
+@'
+# Data mentah dan paket unduhan
 data/raw/
+data/raw.zip
 data/KASUS.md
 data/LISENSI.md
-# Silver dan Gold boleh di-commit bila < 20 MB (dinilai dan dicocokkan); basis data besar tidak
+
+# Database
 *.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+
+# File sementara
+*.tmp
+*.temp
+
+# Python
 __pycache__/
-.ipynb_checkpoints/
+*.py[cod]
 .venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor dan sistem operasi
+.vscode/
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Path .\.gitignore -Encoding utf8
