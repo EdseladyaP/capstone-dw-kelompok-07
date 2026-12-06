@@ -20,8 +20,6 @@ melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah
 | 2026-11-29 | 124450098 | ChatGPT | Tugas #23 — pemeriksaan dan perbaikan metrik rekonsiliasi nasional | Saya memperjelas perbedaan jumlah pasangan seri dan jumlah periode yang beririsan, kemudian memeriksa kembali hasilnya. |
 | 2026-12-06 | 124450098 | ChatGPT | Sprint 3 — audit repository, validasi Silver, Gold, manifest, dan log keputusan | Saya menjalankan perintah pemeriksaan sendiri, mencocokkan hasilnya dengan berkas keluaran, serta membedakan jumlah baris yang memiliki makna berbeda. |
 | 2026-12-06 | 124450098 | ChatGPT | Sprint 3 — penyusunan laporan individu dan dokumentasi penggunaan AI | Saya menyesuaikan draf dengan kontribusi yang benar-benar dikerjakan, memeriksa bukti repository, dan mengunggah laporan melalui commit serta push Git. |
-| Tanggal | Siapa (NIM) | Alat | Untuk apa | Apa yang diubah dari keluarannya |
-|---|---|---|---|---|
 | 2026-11-03 | 124450095 | ChatGPT | Sprint 0 — persiapan repository dan lingkungan kerja | Saya menyesuaikan panduan dengan struktur repository, branch pribadi, dan lingkungan virtual proyek. |
 | 2026-11-09 | 124450095 | Bravis | Sprint 1 — tugas ekstraksi data BPS dan WDI serta ROR | Saya menyesuaikan hasil keluaran dengan struktur data sumber, format CSV/JSON, dan kebutuhan pipeline proyek. |
 | 2026-11-14 | 124450095 | ChatGPT | Sprint 1 — pengembangan reader BPS dan WDI | Saya menyesuaikan pembaca dengan format sumber dan memastikan informasi asal data tetap dipertahankan. |
