@@ -15,9 +15,15 @@ Seri var417 dan var1429 dicatat sebagai seri tanpa pembanding, bukan sebagai pas
 | P2 | var1429 | tanpa pembanding |  | 11 |
 | P2 | var417 | tanpa pembanding |  | 16 |
 
-## Statistik Selisih
+## Statistik Rekonsiliasi
 
-- Jumlah periode berpasangan: 9
+- Jumlah pasangan seri unik: 1
+
+- Jumlah periode beririsan: 9
+
+- Jumlah periode tanpa pasangan: 46
+
+- Jumlah periode seri tanpa pembanding: 27
 
 - Median selisih BPS - WDI: -7.199020
 
