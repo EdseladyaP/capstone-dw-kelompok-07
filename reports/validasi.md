@@ -20,12 +20,20 @@ Validasi mencakup aturan umum, aturan khusus kasus, dan pemeriksaan tambahan pad
 | Struktur dan rentang detail Gold | keras (Gold) | Pemeriksaan struktur dan nilai Gold | LOLOS |
 | Konsistensi catatan anomali Gold | keras (Gold) | Pemeriksaan struktur dan nilai Gold | LOLOS |
 | Tabel nasional Gold: kunci, asal, dan lineage | keras (Gold) | Pemeriksaan struktur dan nilai Gold | LOLOS |
+| kunci panel unik | keras (gold) | kombinasi sumber + seri + rincian + wilayah + periode di Gold tidak kembar | LOLOS |
+| satuan satu per indikator | keras (gold) | satu indikator (seri) hanya punya satu satuan di Gold | LOLOS |
+| sel Gold punya pasangan di Silver | keras (gold) | setiap nilai Gold yang tidak kosong sama dengan baris Silver yang sepadan | LOLOS |
+| rekonsiliasi berpasangan punya kategori | keras (gold) | setiap baris rekonsiliasi yang berpasangan punya kategori selisih | LOLOS |
 
 ## Kegagalan aturan umum
 
 Tidak ada.
 
 ## Baris yang memicu aturan kasus
+
+Tidak ada.
+
+## Baris yang memicu aturan Gold
 
 Tidak ada.
 
