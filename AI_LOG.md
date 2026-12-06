@@ -33,4 +33,15 @@ melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah
 | 2026-11-29 | 124450095 | ChatGPT | Sprint 2 — validasi Gold dan rekonsiliasi | Saya memeriksa aturan validasi serta mencocokkan hasil dengan data dan ketentuan kasus K07. |
 | 2026-12-01 | 124450095 | ChatGPT | Sprint 3 — finalisasi repository dan dokumentasi | Saya menyesuaikan README, dokumentasi, dan `.gitignore` berdasarkan kondisi repository yang sebenarnya. |
 | 2026-12-06 | 124450095 | ChatGPT | Sprint 3 — audit, reproduksibilitas, dan laporan individu | Saya mencocokkan hasil clean clone, pipeline, dan validasi dengan keluaran aktual sebelum merangkum hasil pekerjaan. |
+AI_LOG — Darderdor
 
+Satu baris per pemakaian AI yang bermakna.
+
+Tanggal| Siapa (NIM)| Alat| Untuk apa| Apa yang diubah dari keluarannya
+2026-11-20| 124450068| ChatGPT| Membantu memahami pengerjaan Sprint 1, proses ekstraksi data, pembentukan Silver, serta menjalankan pipeline menggunakan Python.| Menyesuaikan perintah dengan struktur folder repository, menjalankan pipeline, dan memeriksa hasil Silver sebanyak 4.216 baris, 6 seri, dan 39 wilayah.
+2026-11-26| 124450068| ChatGPT| Membantu memperbaiki kode ekstraksi dan transformasi data Silver serta memahami kesalahan program Python.| Menyesuaikan implementasi kode dengan struktur proyek, memperbaiki bagian yang bermasalah, dan menguji ulang proses ekstraksi.
+2026-11-28| 124450068| ChatGPT| Membantu pengerjaan Sprint 2, pengolahan arsip WDI, serta perbandingan performa Pandas dan DuckDB.| Menjalankan pengujian menggunakan dataset proyek, memeriksa hasil benchmark, dan menyesuaikan dokumentasi berdasarkan hasil aktual.
+2026-11-29| 124450068| ChatGPT| Membantu memahami proses pengerjaan Gold, pemeriksaan panel indikator, validasi data, dan penyusunan metrics.json.| Menyesuaikan kode dan lokasi berkas dengan repository sendiri, memeriksa hasil Gold, serta mencocokkan isi metrics.json dengan hasil pipeline.
+2026-11-30| 124450068| ChatGPT| Membantu menyelesaikan tugas Panel Gold, memeriksa kategori data kosong, serta memahami hasil validasi dan rekonsiliasi nasional.| Memeriksa keluaran program, menyesuaikan bagian yang perlu diperbaiki, dan menggunakan hasil aktual sebagai dasar laporan.
+2026-12-01| 124450068| ChatGPT| Membantu memahami hasil akhir pengolahan data dan menyiapkan dokumentasi serta penjelasan kontribusi pengerjaan Capstone.| Menyederhanakan narasi, menyesuaikan penjelasan dengan hasil pekerjaan sendiri, dan memeriksa kesesuaian dokumentasi dengan artefak proyek.
+2026-12-05| 124450068| ChatGPT| Membantu memahami analisis eksploratori data dan penyusunan interpretasi hasil analisis untuk tugas pendukung.| Menyesuaikan interpretasi dengan hasil pengolahan data dan menyusun kembali penjelasan menggunakan bahasa sendiri.
