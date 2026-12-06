@@ -1,4 +1,4 @@
-# AI_LOG — <Nama tim>
+# AI_LOG — Darderdor
 
 Satu baris per pemakaian AI yang bermakna (ChatGPT, Claude, Copilot, Bravais, dan sejenisnya).
 Ringkas dan jujur; transkrip penuh tidak diminta. Yang dinilai bukan "pakai AI atau tidak",
@@ -6,6 +6,10 @@ melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah
 
 | Tanggal | Siapa (NIM) | Alat | Untuk apa | Apa yang diubah dari keluarannya |
 |---|---|---|---|---|
+| 2026-11-12 | 124450078 | ChatGPT | Membantu memahami struktur repository, persiapan lingkungan kerja, dan pengunduhan dataset Kasus 07 | Menyesuaikan perintah dengan struktur repository lokal dan memeriksa kesesuaian berkas hasil unduhan dengan MANIFEST.csv |
+| 2026-11-15 | 124450078 | ChatGPT | Membantu analisis profil data dan kelengkapan panel indikator pendidikan (Tugas 4 dan 6) | Memeriksa hasil analisis berdasarkan data aktual serta menyesuaikan klasifikasi missing value dengan kondisi indikator dan periode |
+| 2026-11-18 | 124450078 | ChatGPT | Membantu identifikasi dan klasifikasi anomali pada data Silver (Tugas 7) | Memeriksa kembali hasil klasifikasi 140 anomali berdasarkan indikator dan mempertahankan nilai asli untuk keperluan audit |
+| 2026-11-21 | 124450078 | ChatGPT | Membantu memahami hasil analisis dan menyiapkan dokumentasi keputusan wrangling untuk pekerjaan Sprint 2 | Menyesuaikan penjelasan dengan hasil pengolahan aktual dan memastikan keputusan yang ditulis sesuai bukti data |
 | 2026-11-14 | 124450043 | chatgpt | Tugas #5 — profil seri pembanding SE.TER.ENRR | Draf awal menganggap semua baris WDI terisi; saya ubah agar membedakan baris_ada 66 vs nilai_ada 53, menolak rincian FE/MA dan dimensi provinsi, serta menetapkan irisan 2015–2023 (9 tahun) tanpa imputasi pada 41 periode kosong. |
 | 2026-11-18 | 124450043 | deepseek | Tugas #5 — penandaan rincian sebanding dan tabel ketersediaan | Saya ganti penandaan "semua sebanding" menjadi bukti per rincian: hanya SE.TER.ENRR total ↔ var1443 yang YA, 11 rincian lain TIDAK; angka 66/53/9/41 saya cocokkan ke docs/tabel_ketersediaan_seri_pembanding.csv dan results/124450043/metrics.json. |
 | 2026-11-18 | 124450043 | deepseek | Aturan validasi dasar Silver dan pengujian | Saya tetapkan rentang kasus (HLS 5–20, RLS 3–15, APK pada rentang persen yang sah), menambah uji baris rusak, dan menjalankan ulang pipeline; bukan memakai rentang generik dari keluaran AI. |
@@ -29,3 +33,4 @@ melainkan "mengerti atau tidak" — isi kolom terakhir dengan apa yang Anda ubah
 | 2026-11-29 | 124450095 | ChatGPT | Sprint 2 — validasi Gold dan rekonsiliasi | Saya memeriksa aturan validasi serta mencocokkan hasil dengan data dan ketentuan kasus K07. |
 | 2026-12-01 | 124450095 | ChatGPT | Sprint 3 — finalisasi repository dan dokumentasi | Saya menyesuaikan README, dokumentasi, dan `.gitignore` berdasarkan kondisi repository yang sebenarnya. |
 | 2026-12-06 | 124450095 | ChatGPT | Sprint 3 — audit, reproduksibilitas, dan laporan individu | Saya mencocokkan hasil clean clone, pipeline, dan validasi dengan keluaran aktual sebelum merangkum hasil pekerjaan. |
+
